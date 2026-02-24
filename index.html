@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBA AI Course Comparison - India vs Dubai</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 50%, #fce7f3 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 1.5rem 1rem;
+        }
+
+        .header-content {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .header h1 {
+            font-size: 1.875rem;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: #6b7280;
+        }
+
+        .nav-tabs {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .nav-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            overflow-x: auto;
+            padding: 0 1rem;
+        }
+
+        .nav-tab {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 1.5rem;
+            font-weight: 500;
+            white-space: nowrap;
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: #6b7280;
+            transition: all 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-tab:hover {
+            color: #111827;
+        }
+
+        .nav-tab.active {
+            color: #2563eb;
+            border-bottom-color: #2563eb;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .gradient-card {
+            background: linear-gradient(to right, #3b82f6, #9333ea);
+            color: white;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .gradient-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .gradient-card p {
+            font-size: 1.125rem;
+            line-height: 1.75;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .market-card {
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            border-left: 4px solid;
+        }
+
+        .market-card.india {
+            background: #fed7aa;
+            border-color: #f97316;
+        }
+
+        .market-card.dubai {
+            background: #bfdbfe;
+            border-color: #3b82f6;
+        }
+
+        .market-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .market-card.india h3 {
+            color: #7c2d12;
+        }
+
+        .market-card.dubai h3 {
+            color: #1e3a8a;
+        }
+
+        .market-card ul {
+            list-style: none;
+            color: #374151;
+        }
+
+        .market-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-number.blue { color: #2563eb; }
+        .stat-number.purple { color: #9333ea; }
+        .stat-number.green { color: #16a34a; }
+
+        .stat-label {
+            color: #6b7280;
+        }
+
+        .stat-sublabel {
+            font-size: 0.875rem;
+            color: #9ca3af;
+            margin-top: 0.25rem;
+        }
+
+        .comparison-card {
+            background: white;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .comparison-card.highlight {
+            border: 2px solid #3b82f6;
+        }
+
+        .comparison-card h3 {
+            font-size: 1.125rem;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 1rem;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .comparison-item {
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .comparison-item.india {
+            background: #ffedd5;
+        }
+
+        .comparison-item.dubai {
+            background: #dbeafe;
+        }
+
+        .comparison-item-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .dot {
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 50%;
+        }
+
+        .dot.india { background: #f97316; }
+        .dot.dubai { background: #3b82f6; }
+
+        .comparison-item h4 {
+            font-weight: 600;
+        }
+
+        .comparison-item.india h4 { color: #7c2d12; }
+        .comparison-item.dubai h4 { color: #1e3a8a; }
+
+        .comparison-content {
+            font-size: 0.875rem;
+            color: #374151;
+        }
+
+        .info-box {
+            border-left: 4px solid;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-box.amber {
+            background: #fef3c7;
+            border-color: #f59e0b;
+        }
+
+        .info-box.purple {
+            background: #f3e8ff;
+            border-color: #9333ea;
+        }
+
+        .info-box.blue {
+            background: #dbeafe;
+            border-color: #3b82f6;
+        }
+
+        .info-box.red {
+            background: #fee2e2;
+            border-color: #ef4444;
+        }
+
+        .info-box.green {
+            background: #dcfce7;
+            border-color: #16a34a;
+        }
+
+        .info-box.orange {
+            background: #ffedd5;
+            border-color: #f97316;
+        }
+
+        .info-box h3 {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box.amber h3 { color: #78350f; }
+        .info-box.purple h3 { color: #581c87; }
+        .info-box.blue h3 { color: #1e3a8a; }
+        .info-box.red h3 { color: #7f1d1d; }
+        .info-box.green h3 { color: #14532d; }
+        .info-box.orange h3 { color: #7c2d12; }
+
+        .info-box ul {
+            list-style: none;
+            font-size: 0.875rem;
+        }
+
+        .info-box.amber ul { color: #78350f; }
+        .info-box.purple ul { color: #581c87; }
+        .info-box.blue ul { color: #1e3a8a; }
+        .info-box.red ul { color: #7f1d1d; }
+        .info-box.green ul { color: #14532d; }
+        .info-box.orange ul { color: #7c2d12; }
+
+        .info-box li {
+            margin-bottom: 0.25rem;
+        }
+
+        .module-table {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .module-table-header {
+            color: white;
+            padding: 1rem 1.5rem;
+        }
+
+        .module-table-header.services {
+            background: linear-gradient(to right, #f97316, #dc2626);
+        }
+
+        .module-table-header.modules {
+            background: linear-gradient(to right, #3b82f6, #9333ea);
+        }
+
+        .module-table-header h2 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .module-table-header p {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .module-table-content {
+            padding: 1.5rem;
+        }
+
+        .module-header {
+            display: grid;
+            grid-template-columns: 5fr 2fr 2fr 3fr;
+            gap: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #d1d5db;
+            font-weight: bold;
+            color: #374151;
+        }
+
+        .module-header > div:nth-child(2),
+        .module-header > div:nth-child(3) {
+            text-align: center;
+        }
+
+        .module-row {
+            display: grid;
+            grid-template-columns: 5fr 2fr 2fr 3fr;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e5e7eb;
+            align-items: center;
+        }
+
+        .module-row:hover {
+            background: #f9fafb;
+        }
+
+        .module-name {
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .module-status {
+            display: flex;
+            justify-content: center;
+        }
+
+        .check-icon {
+            color: #16a34a;
+        }
+
+        .x-icon {
+            color: #dc2626;
+        }
+
+        .module-note {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .collapsible {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .collapsible-header {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(to right, #dbeafe, #f3e8ff);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .collapsible-header:hover {
+            background: linear-gradient(to right, #bfdbfe, #e9d5ff);
+        }
+
+        .collapsible-header h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .collapsible-content {
+            display: none;
+            padding: 1.5rem;
+        }
+
+        .collapsible-content.active {
+            display: block;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tag.blue { background: #dbeafe; color: #1e3a8a; }
+        .tag.purple { background: #f3e8ff; color: #581c87; }
+        .tag.green { background: #dcfce7; color: #14532d; }
+        .tag.orange { background: #ffedd5; color: #7c2d12; }
+        .tag.pink { background: #fce7f3; color: #831843; }
+        .tag.yellow { background: #fef3c7; color: #78350f; }
+
+        .target-card {
+            background: linear-gradient(to right, #f3e8ff, #dbeafe);
+            border: 2px solid #9333ea;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+        }
+
+        .target-card h3 {
+            font-weight: bold;
+            color: #581c87;
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer {
+            background: #1f2937;
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer p {
+            font-size: 0.875rem;
+            color: #9ca3af;
+        }
+
+        .footer p:last-child {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .module-header,
+            .module-row {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            .module-header > div:nth-child(2),
+            .module-header > div:nth-child(3) {
+                text-align: left;
+            }
+
+            .module-status {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <h1>MBA AI Course Comparison</h1>
+            <p>India vs Dubai Market Analysis</p>
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+        <div class="nav-content">
+            <button class="nav-tab active" onclick="showTab('overview')">
+                📊 Overview
+            </button>
+            <button class="nav-tab" onclick="showTab('pricing')">
+                💰 Pricing & Payment
+            </button>
+            <button class="nav-tab" onclick="showTab('structure')">
+                ⏱️ Course Structure
+            </button>
+            <button class="nav-tab" onclick="showTab('content')">
+                📚 Course Content
+            </button>
+            <button class="nav-tab" onclick="showTab('support')">
+                👥 Support & Team
+            </button>
+            <button class="nav-tab" onclick="showTab('strategy')">
+                🚀 Launch Strategy
+            </button>
+        </div>
+    </div>
+
+    <!-- Content Container -->
+    <div class="container">
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content active">
+            <div class="gradient-card">
+                <h2>Executive Summary</h2>
+                <p>Strategic adaptation of our successful Indian MBA AI program for Dubai's premium market. 
+                Maintaining core transformation methodology while optimizing for service-oriented businesses, 
+                premium delivery, and Dubai's professional business environment.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="market-card india">
+                    <h3>🇮🇳 India Market</h3>
+                    <ul>
+                        <li>• <strong>500+</strong> successful implementations</li>
+                        <li>• Service & manufacturing businesses</li>
+                        <li>• Price-sensitive market</li>
+                        <li>• Established market leader</li>
+                        <li>• Mixed technology adoption</li>
+                    </ul>
+                </div>
+
+                <div class="market-card dubai">
+                    <h3>🇦🇪 Dubai Market</h3>
+                    <ul>
+                        <li>• <strong>New launch</strong> - premium positioning</li>
+                        <li>• Service, trade & technology focus</li>
+                        <li>• ROI-focused decision makers</li>
+                        <li>• Professional, compliance-oriented</li>
+                        <li>• Minimal manufacturing</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="stat-card">
+                    <div class="stat-number blue">75,000</div>
+                    <div class="stat-label">AED Dubai Price</div>
+                    <div class="stat-sublabel">~₹18L / $20.4K USD</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number purple">4</div>
+                    <div class="stat-label">Months Duration</div>
+                    <div class="stat-sublabel">vs 6 months in India</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number green">3+</div>
+                    <div class="stat-label">AI Tools Guaranteed</div>
+                    <div class="stat-sublabel">Implementation commitment</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pricing Tab -->
+        <div id="pricing" class="tab-content">
+            <div class="comparison-card">
+                <h3>Course Pricing</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-item india">
+                        <div class="comparison-item-header">
+                            <div class="dot india"></div>
+                            <h4>India</h4>
+                        </div>
+                        <div class="comparison-content">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #f97316; margin-bottom: 0.5rem;">₹5L - ₹11L</div>
+                            <div style="font-size: 0.875rem;">
+                                • Accelerator: ₹5,00,000<br>
+                                • Enterprise: ₹11,00,000<br>
+                                • Mid-market positioning<br>
+                                • Accessible for growing businesses
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comparison-item dubai">
+                        <div class="comparison-item-header">
+                            <div class="dot dubai"></div>
+                            <h4>Dubai</h4>
+                        </div>
+                        <div class="comparison-content">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #3b82f6; margin-bottom: 0.5rem;">75,000 AED</div>
+                            <div style="font-size: 0.875rem;">
+                                • ~₹18,00,000 / ~$20,400 USD<br>
+                                • Premium market positioning<br>
+                                • Includes Dubai operational costs<br>
+                                • International pricing standard
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-card highlight">
+                <h3>Payment Structure</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-item india">
+                        <div class="comparison-item-header">
+                            <div class="dot india"></div>
+                            <h4>India</h4>
+                        </div>
+                        <div class="comparison-content">
+                            <div style="font-weight: 600; margin-bottom: 0.5rem;">3 Installments</div>
+                            <div style="font-size: 0.875rem;">
+                                • Split into three payments<br>
+                                • Spread over course duration<br>
+                                • Standard contract terms
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comparison-item dubai">
+                        <div class="comparison-item-header">
+                            <div class="dot dubai"></div>
+                            <h4>Dubai</h4>
+                        </div>
+                        <div class="comparison-content">
+                            <div style="font-weight: 600; margin-bottom: 0.5rem;">2 Installments</div>
+                            <div style="font-size: 0.875rem;">
+                                • 50% upfront (37,500 AED)<br>
+                                • 50% at Month 2 (37,500 AED)<br>
+                                • Post-dated cheques or bank authorization<br>
+                                • Legally enforceable in Dubai
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-card highlight">
+                <h3>Guarantee Policy</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-item india">
+                        <div class="comparison-item-header">
+                            <div class="dot india"></div>
+                            <h4>India</h4>
+                        </div>
+                        <div class="comparison-content">
+                            <div style="font-weight: 600; margin-bottom: 0.5rem;">✅ Money-Back Guarantee</div>
+                            <div style="font-size: 0.875rem;">
+                                • Refund available after 4th class<br>
+                                • Builds trust in price-sensitive market<br>
+                                • <span style="color: #f97316;">Issue: Led to casual participation</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comparison-item dubai">
+                        <div class="comparison-item-header">
+                            <div class="dot dubai"></div>
+                            <h4>Dubai</h4>
+                        </div>
+                        <div class="comparison-content">
+                            <div style="font-weight: 600; margin-bottom: 0.5rem;">❌ No Refund Policy</div>
+                            <div style="font-size: 0.875rem;">
+                                • "Success Commitment" instead<br>
+                                • Extended support if needed<br>
+                                • Implementation guarantee (3+ tools)<br>
+                                • <span style="color: #3b82f6;">Ensures serious commitment</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box amber">
+                <h3>💡 Why Higher Dubai Pricing?</h3>
+                <ul>
+                    <li>✓ Dubai operational costs (venue, travel, setup)</li>
+                    <li>✓ Premium market standard (executive education: 50K-150K AED)</li>
+                    <li>✓ Condensed intensive 4-month delivery</li>
+                    <li>✓ Premium offline experiences in Business Bay/DIFC</li>
+                    <li>✓ International market positioning</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Structure Tab -->
+        <div id="structure" class="tab-content">
+            <div class="comparison-card">
+                <h3>Duration & Format</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-item india">
+                        <div class="comparison-item-header">
+                            <div class="dot india"></div>
+                            <h4>India</h4>
+                        </div>
+                        <div class="comparison-content">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #f97316; margin-bottom: 0.5rem;">6 Months</div>
+                            <div style="font-size: 0.875rem;">
+                                • Weekly online & offline sessions<br>
+                                • Longer implementation cycle<br>
+                                • Suited for varied business types<br>
+                                • Regular offline touchpoints
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comparison-item dubai">
+                        <div class="comparison-item-header">
+                            <div class="dot dubai"></div>
+                            <h4>Dubai</h4>
+                        </div>
+                        <div class="comparison-content">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: #3b82f6; margin-bottom: 0.5rem;">4 Months</div>
+                            <div style="font-size: 0.875rem;">
+                                • 12 online sessions total<br>
+                                • 4 monthly offline reviews<br>
+                                • Intensive, condensed format<br>
+                                • Time-conscious business owners
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-card">
+                <h3>Session Structure</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-item india">
+                        <div class="comparison-item-header">
+                            <div class="dot india"></div>
+                            <h4>India</h4>
+                        </div>
+                        <div class="comparison-content" style="font-size: 0.875rem;">
+                            <div style="margin-bottom: 0.5rem;"><strong>Format:</strong> 3 Online + 1 Offline weekly</div>
+                            <div style="margin-bottom: 0.5rem;"><strong>Flexibility:</strong> Standard attendance</div>
+                            <div><strong>Owner Presence:</strong> Expected weekly</div>
+                        </div>
+                    </div>
+                    <div class="comparison-item dubai">
+                        <div class="comparison-item-header">
+                            <div class="dot dubai"></div>
+                            <h4>Dubai</h4>
+                        </div>
+                        <div class="comparison-content" style="font-size: 0.875rem;">
+                            <div style="margin-bottom: 0.5rem;"><strong>Format:</strong> 3 Online + 1 Offline monthly</div>
+                            <div style="margin-bottom: 0.5rem;"><strong>Flexibility:</strong> Senior rep can substitute for weekly</div>
+                            <div><strong>Owner Presence:</strong> Mandatory for monthly offline reviews</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-card">
+                <h3>Offline Sessions</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-item india">
+                        <div class="comparison-item-header">
+                            <div class="dot india"></div>
+                            <h4>India</h4>
+                        </div>
+                        <div class="comparison-content" style="font-size: 0.875rem;">
+                            • Regular offline touchpoints<br>
+                            • Flexible scheduling<br>
+                            • Various locations
+                        </div>
+                    </div>
+                    <div class="comparison-item dubai">
+                        <div class="comparison-item-header">
+                            <div class="dot dubai"></div>
+                            <h4>Dubai</h4>
+                        </div>
+                        <div class="comparison-content" style="font-size: 0.875rem;">
+                            • Monthly review sessions<br>
+                            • Premium locations (Business Bay/DIFC)<br>
+                            • Networking opportunities<br>
+                            • Owner-mandatory attendance
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box purple">
+                <h3>⏱️ Why Shorter Dubai Duration?</h3>
+                <ul>
+                    <li>✓ Dubai business owners are extremely time-conscious</li>
+                    <li>✓ Intensive format maintains engagement and momentum</li>
+                    <li>✓ Service businesses implement faster than manufacturing</li>
+                    <li>✓ Monthly offline reviews ensure accountability</li>
+                    <li>✓ Premium positioning = efficient delivery</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Content Tab -->
+        <div id="content" class="tab-content">
+            <!-- Services Section -->
+            <div class="module-table">
+                <div class="module-table-header services">
+                    <h2>Services (Separate from Course)</h2>
+                    <p>These are standalone services, not part of the MBA AI course modules</p>
+                </div>
+                <div class="module-table-content">
+                    <div class="module-header">
+                        <div>Service</div>
+                        <div>India</div>
+                        <div>Dubai</div>
+                        <div>Notes</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">DME Hiring</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="x-icon">✗</span></div>
+                        <div class="module-note">Not available for Dubai</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">Remote DME</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-note">Requires English-speaking staff in India</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">Recruitment Services</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="x-icon">✗</span></div>
+                        <div class="module-note">Not available for Dubai</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">WhatsApp API</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-note">Dubai: Official only, India: Various vendors</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">GWS (Google Workspace)</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-note">Productivity suite setup</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Modules Section -->
+            <div class="module-table">
+                <div class="module-table-header modules">
+                    <h2>MBA AI Course Modules</h2>
+                    <p>Core curriculum included in the MBA AI program</p>
+                </div>
+                <div class="module-table-content">
+                    <div class="module-header">
+                        <div>Module</div>
+                        <div>India</div>
+                        <div>Dubai</div>
+                        <div>Notes</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">DME</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="x-icon">✗</span></div>
+                        <div class="module-note">Not available for Dubai</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">Tech Friday</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="x-icon">✗</span></div>
+                        <div class="module-note">Not available for Dubai</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">Business Compass</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-note">Strategic planning</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">Life Compass</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-note">Work-life integration</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">Flow Management</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-note">Workflow optimization</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">Delegation Framework</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-note">Team empowerment</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">CBX AI</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-note">AI implementation</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">Prompt Engineering</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-note">AI optimization</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">Secure WebApp</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-note">Web applications</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">Cashflow Management</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-note">Financial tracking</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">Marketing Automation</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-note">Marketing systems</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">CRM Application</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-note">Customer management</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">Intranet Systems</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-note">Internal comms</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">Vibe Coding</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-note">Low-code development</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">IMS (Inventory Management)</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="x-icon">✗</span></div>
+                        <div class="module-note">Not relevant for Dubai</div>
+                    </div>
+                    <div class="module-row">
+                        <div class="module-name">PMS (Production Management)</div>
+                        <div class="module-status"><span class="check-icon">✓</span></div>
+                        <div class="module-status"><span class="x-icon">✗</span></div>
+                        <div class="module-note">No manufacturing</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="info-box red">
+                    <h3>❌ Not Available for Dubai</h3>
+                    <div style="font-size: 0.875rem; margin-top: 0.5rem;">
+                        <div><strong>Services:</strong></div>
+                        <ul style="margin-left: 1rem; margin-top: 0.25rem;">
+                            <li>• DME Hiring</li>
+                            <li>• Recruitment Services</li>
+                        </ul>
+                        <div style="margin-top: 0.75rem;"><strong>Course Modules:</strong></div>
+                        <ul style="margin-left: 1rem; margin-top: 0.25rem;">
+                            <li>• DME</li>
+                            <li>• Tech Friday</li>
+                            <li>• IMS (Inventory Management)</li>
+                            <li>• PMS (Production Management)</li>
+                        </ul>
+                        <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(127, 29, 29, 0.3);">
+                            <strong>Reasons:</strong> Service-focused economy, no manufacturing, different market needs
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box green">
+                    <h3>✅ Available for Dubai</h3>
+                    <div style="font-size: 0.875rem; margin-top: 0.5rem;">
+                        <div><strong>Services:</strong></div>
+                        <ul style="margin-left: 1rem; margin-top: 0.25rem;">
+                            <li>• Remote DME (with English-speaking staff)</li>
+                            <li>• WhatsApp API (Official only)</li>
+                            <li>• GWS (Google Workspace)</li>
+                        </ul>
+                        <div style="margin-top: 0.75rem;"><strong>Course Modules (10 modules):</strong></div>
+                        <ul style="margin-left: 1rem; margin-top: 0.25rem;">
+                            <li>• Business & Life Compass</li>
+                            <li>• Flow & Delegation</li>
+                            <li>• AI Implementation (CBX, Prompt Engineering)</li>
+                            <li>• Business Systems (CRM, Marketing, Cashflow)</li>
+                            <li>• Development Tools (WebApp, Intranet, Vibe Coding)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Support Tab -->
+        <div id="support" class="tab-content">
+            <div class="comparison-card highlight">
+                <h3>Technical Requirements</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-item india">
+                        <div class="comparison-item-header">
+                            <div class="dot india"></div>
+                            <h4>India</h4>
+                        </div>
+                        <div class="comparison-content" style="font-size: 0.875rem;">
+                            <div style="margin-bottom: 0.5rem;"><strong>Previously:</strong> Strong Google Sheets/Excel skills needed</div>
+                            <div style="margin-bottom: 0.5rem;"><strong>Current:</strong> Transitioning to web-based tools</div>
+                            <div><strong>Integrations:</strong> Unofficial API vendors (can cause issues)</div>
+                        </div>
+                    </div>
+                    <div class="comparison-item dubai">
+                        <div class="comparison-item-header">
+                            <div class="dot dubai"></div>
+                            <h4>Dubai</h4>
+                        </div>
+                        <div class="comparison-content" style="font-size: 0.875rem;">
+                            <div style="margin-bottom: 0.5rem;"><strong>Requirement:</strong> Minimal tech skills</div>
+                            <div style="margin-bottom: 0.5rem;"><strong>Tools:</strong> Web-based & software-based from start</div>
+                            <div><strong>Integrations:</strong> Official Meta API only (compliance-focused)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-card">
+                <h3>1-on-1 Support</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-item india">
+                        <div class="comparison-item-header">
+                            <div class="dot india"></div>
+                            <h4>India</h4>
+                        </div>
+                        <div class="comparison-content" style="font-size: 0.875rem;">
+                            • Both 1-on-1 and group sessions available<br>
+                            • Flexible scheduling<br>
+                            • On-demand support
+                        </div>
+                    </div>
+                    <div class="comparison-item dubai">
+                        <div class="comparison-item-header">
+                            <div class="dot dubai"></div>
+                            <h4>Dubai</h4>
+                        </div>
+                        <div class="comparison-content" style="font-size: 0.875rem;">
+                            • Both 1-on-1 and group sessions available<br>
+                            • Weekly support group sessions (2-3 hours)<br>
+                            • Support during training days (second half)<br>
+                            • Similar approach to India
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-card">
+                <h3>Team Structure</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-item india">
+                        <div class="comparison-item-header">
+                            <div class="dot india"></div>
+                            <h4>India</h4>
+                        </div>
+                        <div class="comparison-content" style="font-size: 0.875rem;">
+                            <strong>Required team members:</strong><br>
+                            • Owner + Partner<br>
+                            • Dedicated SPOC<br>
+                            • Department HoDs
+                        </div>
+                    </div>
+                    <div class="comparison-item dubai">
+                        <div class="comparison-item-header">
+                            <div class="dot dubai"></div>
+                            <h4>Dubai</h4>
+                        </div>
+                        <div class="comparison-content" style="font-size: 0.875rem;">
+                            <strong>Required team members:</strong><br>
+                            • Owner + Partner<br>
+                            • Dedicated SPOC<br>
+                            • Department HoDs<br>
+                            <span style="color: #3b82f6; font-weight: 600; display: block; margin-top: 0.5rem;">Same structure, better tools</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-card">
+                <h3>Network & Community</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-item india">
+                        <div class="comparison-item-header">
+                            <div class="dot india"></div>
+                            <h4>India</h4>
+                        </div>
+                        <div class="comparison-content" style="font-size: 0.875rem;">
+                            • WhatsApp group<br>
+                            • Ongoing peer learning<br>
+                            • Regular networking opportunities
+                        </div>
+                    </div>
+                    <div class="comparison-item dubai">
+                        <div class="comparison-item-header">
+                            <div class="dot dubai"></div>
+                            <h4>Dubai</h4>
+                        </div>
+                        <div class="comparison-content" style="font-size: 0.875rem;">
+                            • WhatsApp group<br>
+                            • Monthly offline networking (premium venue)<br>
+                            • Enhanced face-to-face interactions<br>
+                            • Business Bay/DIFC location advantage
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box blue">
+                <h3>🔧 Why Official APIs Only in Dubai?</h3>
+                <ul>
+                    <li>✓ <strong>Compliance:</strong> Dubai has strict business standards</li>
+                    <li>✓ <strong>Reliability:</strong> No service disruptions from vendor issues</li>
+                    <li>✓ <strong>Professional grade:</strong> Enterprise-level solutions expected</li>
+                    <li>✓ <strong>Long-term stability:</strong> Official integrations don't break</li>
+                    <li>✓ <strong>Reputation:</strong> Critical in Dubai's tight-knit business community</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Strategy Tab -->
+        <div id="strategy" class="tab-content">
+            <div class="collapsible">
+                <button class="collapsible-header" onclick="toggleCollapsible('phase1')">
+                    <h3>Phase 1: AIGA 3-Day Session (Offline)</h3>
+                    <span id="phase1-icon">▼</span>
+                </button>
+                <div id="phase1" class="collapsible-content">
+                    <div class="grid-2" style="margin-bottom: 1rem;">
+                        <div>
+                            <h4 style="font-weight: 600; margin-bottom: 0.5rem; color: #374151;">Format</h4>
+                            <p style="font-size: 0.875rem; color: #6b7280;">3-day offline AIGA session</p>
+                        </div>
+                        <div>
+                            <h4 style="font-weight: 600; margin-bottom: 0.5rem; color: #374151;">Location</h4>
+                            <p style="font-size: 0.875rem; color: #6b7280;">Business Bay / DIFC area</p>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <h4 style="font-weight: 600; margin-bottom: 0.5rem; color: #374151;">Objective</h4>
+                        <p style="font-size: 0.875rem; color: #6b7280;">Clearly explain MBA AI program offerings and demonstrate value proposition to potential clients</p>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <h4 style="font-weight: 600; margin-bottom: 0.5rem; color: #374151;">Focus</h4>
+                        <div>
+                            <span class="tag blue">Program Overview</span>
+                            <span class="tag purple">AI Implementation</span>
+                            <span class="tag green">Business Transformation</span>
+                            <span class="tag orange">ROI Demonstration</span>
+                        </div>
+                    </div>
+                    <div class="info-box green" style="margin-bottom: 0;">
+                        <h3>🎯 Goal</h3>
+                        <p style="font-size: 0.875rem;">Generate interest and build awareness for the MBA AI program in Dubai market</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapsible">
+                <button class="collapsible-header" onclick="toggleCollapsible('phase2')">
+                    <h3>Phase 2: MBA AI Course Launch (Direct Enrollment)</h3>
+                    <span id="phase2-icon">▼</span>
+                </button>
+                <div id="phase2" class="collapsible-content">
+                    <div class="grid-2" style="margin-bottom: 1rem;">
+                        <div>
+                            <h4 style="font-weight: 600; margin-bottom: 0.5rem; color: #374151;">Approach</h4>
+                            <p style="font-size: 0.875rem; color: #6b7280;">Direct enrollment for MBA AI course following AIGA session</p>
+                        </div>
+                        <div>
+                            <h4 style="font-weight: 600; margin-bottom: 0.5rem; color: #374151;">Pricing</h4>
+                            <p style="font-size: 0.875rem; color: #6b7280;">Standard: <strong style="color: #3b82f6;">75,000 AED</strong></p>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <h4 style="font-weight: 600; margin-bottom: 0.5rem; color: #374151;">Program Details</h4>
+                        <ul style="font-size: 0.875rem; color: #6b7280; list-style: none;">
+                            <li>• 4-month intensive MBA AI course</li>
+                            <li>• 12 online sessions + 4 monthly offline reviews</li>
+                            <li>• Weekly support group sessions</li>
+                            <li>• Implementation of 3+ AI tools guaranteed</li>
+                        </ul>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <h4 style="font-weight: 600; margin-bottom: 0.5rem; color: #374151;">Target Industries</h4>
+                        <div>
+                            <span class="tag blue">Consulting</span>
+                            <span class="tag purple">Agencies</span>
+                            <span class="tag green">Real Estate</span>
+                            <span class="tag orange">Hospitality</span>
+                            <span class="tag pink">Technology</span>
+                            <span class="tag yellow">Retail</span>
+                        </div>
+                    </div>
+                    <div class="info-box blue" style="margin-bottom: 0;">
+                        <h3>🎯 Goal</h3>
+                        <p style="font-size: 0.875rem;">Enroll businesses directly into the MBA AI program and deliver transformation results</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="target-card">
+                <h3>📊 First Year Target - Dubai</h3>
+                <div class="grid-3">
+                    <div style="background: white; padding: 1rem; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                        <div style="font-size: 1.875rem; font-weight: bold; color: #9333ea; margin-bottom: 0.25rem;">100</div>
+                        <div style="font-size: 0.875rem; color: #6b7280;">Businesses trained</div>
+                    </div>
+                    <div style="background: white; padding: 1rem; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                        <div style="font-size: 1.875rem; font-weight: bold; color: #3b82f6; margin-bottom: 0.25rem;">4</div>
+                        <div style="font-size: 0.875rem; color: #6b7280;">Month transformation</div>
+                    </div>
+                    <div style="background: white; padding: 1rem; border-radius: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                        <div style="font-size: 1.875rem; font-weight: bold; color: #16a34a; margin-bottom: 0.25rem;">Regional</div>
+                        <div style="font-size: 0.875rem; color: #6b7280;">Market expansion base</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box orange">
+                <h3>💡 Leveraging India Success</h3>
+                <div style="font-size: 0.875rem; margin-top: 0.5rem;">
+                    <p><strong>"Proven in Asia, Launching in Gulf" Positioning</strong></p>
+                    <ul style="margin-top: 0.5rem; margin-left: 1rem;">
+                        <li>• Reframe 500+ Indian success stories around universal business problems</li>
+                        <li>• Dubai respects successful Asian business models</li>
+                        <li>• Many Dubai business owners have Indian/Asian connections</li>
+                        <li>• Focus on results and ROI, not geography</li>
+                        <li>• Demonstrate transformation through case studies</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>MBA AI Course Comparison • February 2026</p>
+        <p>Internal Strategy Document</p>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Remove active class from all nav buttons
+            const navTabs = document.querySelectorAll('.nav-tab');
+            navTabs.forEach(tab => tab.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked nav button
+            event.target.closest('.nav-tab').classList.add('active');
+        }
+
+        function toggleCollapsible(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById(id + '-icon');
+            
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                icon.textContent = '▼';
+            } else {
+                content.classList.add('active');
+                icon.textContent = '▲';
+            }
+        }
+    </script>
+</body>
+</html>
